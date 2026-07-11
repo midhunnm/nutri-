@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{ agent_name }} – AI Nutrition Agent</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- ░░░ ICON SIDEBAR ░░░ -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="icon-sidebar" id="sidenav">
+  <div class="is-brand">
+    <div class="is-logo"><i class="bi bi-leaf-fill"></i></div>
+  </div>
+  <nav class="is-nav">
+    <button class="is-btn active" data-tab="chat" title="Chat">
+      <i class="bi bi-chat-text-fill"></i>
+    </button>
+    <button class="is-btn" data-tab="dashboard" title="Dashboard">
+      <i class="bi bi-grid-1x2-fill"></i>
+    </button>
+    <button class="is-btn" data-tab="mealplan" title="Meal Planner">
+      <i class="bi bi-calendar2-week-fill"></i>
+    </button>
+    <button class="is-btn" data-tab="bmi" title="BMI & Calories">
+      <i class="bi bi-heart-pulse-fill"></i>
+    </button>
+    <button class="is-btn" data-tab="family" title="Family Plan">
+      <i class="bi bi-people-fill"></i>
+    </button>
+    <button class="is-btn" data-tab="analyze" title="Food Analyser">
+      <i class="bi bi-search-heart-fill"></i>
+    </button>
+    <button class="is-btn" data-tab="profile" title="My Profile">
+      <i class="bi bi-person-fill"></i>
+    </button>
+  </nav>
+  <div class="is-footer">
+    <button class="is-btn" id="themeToggle" title="Toggle theme">
+      <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+    </button>
+  </div>
+</aside>
+
+<!-- ░░░ MAIN WRAPPER ░░░ -->
+<div class="app-wrapper">
+
+  <!-- ── TOP BAR ── -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="sidebarToggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-brand">
+        <div class="tb-logo"><i class="bi bi-leaf-fill"></i></div>
+        <span class="tb-name">{{ agent_name }}</span>
+        <span class="tb-pill"><i class="bi bi-stars"></i> IBM Granite</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-pill" onclick="document.getElementById('chatInput')?.focus(); switchTab('chat')">
+        <i class="bi bi-search"></i>
+        <span>Ask about nutrition…</span>
+      </div>
+      <button class="tbar-btn" id="themeToggle2" title="Toggle theme">
+        <i class="bi bi-moon-stars-fill" id="themeIcon2"></i>
+      </button>
+      <div class="user-chip" onclick="switchTab('profile')">
+        <div class="user-av"><i class="bi bi-person-fill"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── PAGE CONTENT ── -->
+  <main class="page-main">
+
+    <!-- ╔══ TAB: CHAT ══╗ -->
+    <section class="tab-pane active" id="tab-chat">
+      <div class="chat-layout">
+
+        <!-- Left hero pane -->
+        <div class="chat-hero">
+          <div class="hero-text">
+            <div class="hero-eyebrow"><i class="bi bi-stars"></i> IBM Granite Powered</div>
+            <h1 class="hero-title">Your AI<br>Nutrition<br>Guide</h1>
+            <p class="hero-sub">Personalised meal plans · Calorie analysis · BMI tracking</p>
+          </div>
+
+          <!-- Food visual orb -->
+          <div class="hero-orb">
+            <div class="orb-ring orb-ring-1"></div>
+            <div class="orb-ring orb-ring-2"></div>
+            <div class="orb-img">
+              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="food-svg">
+                <circle cx="100" cy="100" r="88" fill="url(#plateGrad)"/>
+                <defs>
+                  <radialGradient id="plateGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#f0fdf4"/>
+                  </radialGradient>
+                </defs>
+                <!-- Plate shadow -->
+                <ellipse cx="100" cy="145" rx="60" ry="10" fill="#000" fill-opacity=".06"/>
+                <!-- Plate -->
+                <circle cx="100" cy="105" r="58" fill="#fff" stroke="#e8f5e9" stroke-width="3"/>
+                <!-- Salad greens -->
+                <ellipse cx="86" cy="100" rx="20" ry="13" fill="#4caf50" transform="rotate(-25 86 100)"/>
+                <ellipse cx="114" cy="97" rx="17" ry="11" fill="#66bb6a" transform="rotate(18 114 97)"/>
+                <ellipse cx="100" cy="93" rx="15" ry="10" fill="#a5d6a7" transform="rotate(-5 100 93)"/>
+                <!-- Tomato slices -->
+                <circle cx="88" cy="116" r="11" fill="#ef5350"/>
+                <circle cx="88" cy="116" r="7" fill="#e53935"/>
+                <line x1="88" y1="105" x2="88" y2="127" stroke="#b71c1c" stroke-width=".8" opacity=".4"/>
+                <line x1="77" y1="116" x2="99" y2="116" stroke="#b71c1c" stroke-width=".8" opacity=".4"/>
+                <!-- Egg -->
+                <ellipse cx="114" cy="117" rx="13" ry="11" fill="#fff9c4"/>
+                <circle cx="114" cy="117" r="6" fill="#ffa726"/>
+                <!-- Cucumber -->
+                <ellipse cx="100" cy="128" rx="10" ry="7" fill="#81c784"/>
+                <ellipse cx="100" cy="128" rx="6" ry="4" fill="#a5d6a7"/>
+                <!-- Fork -->
+                <rect x="155" y="72" width="3.5" height="52" rx="1.75" fill="#9e9e9e"/>
+                <rect x="153" y="70" width="1.8" height="16" rx=".9" fill="#9e9e9e"/>
+                <rect x="156.5" y="70" width="1.8" height="16" rx=".9" fill="#9e9e9e"/>
+                <!-- Spoon -->
+                <rect x="44" y="75" width="3.5" height="52" rx="1.75" fill="#9e9e9e"/>
+                <ellipse cx="45.75" cy="71" rx="5.5" ry="7.5" fill="#9e9e9e"/>
+                <!-- Herb sprig -->
+                <path d="M100 88 Q106 82 112 86" stroke="#388e3c" stroke-width="1.5" fill="none"/>
+                <circle cx="112" cy="86" r="3" fill="#66bb6a"/>
+              </svg>
+            </div>
+            <!-- Floating badges -->
+            <div class="float-badge float-badge-1">
+              <div class="fb-icon" style="background:#fff3cd"><i class="bi bi-fire" style="color:#f59e0b"></i></div>
+              <div><strong id="hero-kcal">2,000</strong><span>kcal / day</span></div>
+            </div>
+            <div class="float-badge float-badge-2">
+              <div class="fb-icon" style="background:#d1fae5"><i class="bi bi-heart-pulse-fill" style="color:#10b981"></i></div>
+              <div><strong>BMI 22</strong><span>Normal</span></div>
+            </div>
+          </div>
+
+          <!-- Quick-action cards below -->
+          <div class="hero-quick-cards">
+            <div class="hqc" onclick="switchTab('mealplan')">
+              <div class="hqc-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="bi bi-calendar2-week-fill"></i></div>
+              <span>Meal Planner</span>
+            </div>
+            <div class="hqc" onclick="switchTab('bmi')">
+              <div class="hqc-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><i class="bi bi-heart-pulse-fill"></i></div>
+              <span>BMI Check</span>
+            </div>
+            <div class="hqc" onclick="switchTab('analyze')">
+              <div class="hqc-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)"><i class="bi bi-search-heart-fill"></i></div>
+              <span>Analyse Food</span>
+            </div>
+            <div class="hqc" onclick="switchTab('dashboard')">
+              <div class="hqc-icon" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)"><i class="bi bi-grid-1x2-fill"></i></div>
+              <span>Dashboard</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right chat pane -->
+        <div class="chat-pane">
+          <div class="chat-pane-head">
+            <div class="cp-avatar"><i class="bi bi-robot"></i><span class="cp-online"></span></div>
+            <div>
+              <div class="cp-name">{{ agent_name }}</div>
+              <div class="cp-status">Online · ready to help</div>
+            </div>
+            <button class="clear-btn" id="clearChat"><i class="bi bi-arrow-counterclockwise"></i> Clear</button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">
+              <div class="msg-av bot-av"><i class="bi bi-robot"></i></div>
+              <div class="msg-content">
+                <div class="msg-bubble">
+                  <p>👋 <strong>Namaste!</strong> I'm <strong>{{ agent_name }}</strong>, your AI nutrition companion powered by <strong>IBM Granite</strong>.</p>
+                  <p class="mt-2">Ask me anything — I give <em>different answers</em> for each topic:</p>
+                  <div class="topic-pills">
+                    <span class="topic-pill">🗓️ Meal Plans</span>
+                    <span class="topic-pill">🍳 Breakfast</span>
+                    <span class="topic-pill">☀️ Lunch</span>
+                    <span class="topic-pill">🌙 Dinner</span>
+                    <span class="topic-pill">💪 Protein</span>
+                    <span class="topic-pill">⚖️ Weight Loss</span>
+                    <span class="topic-pill">🔥 Calories</span>
+                    <span class="topic-pill">🏋️ BMI</span>
+                    <span class="topic-pill">🩺 Diabetes</span>
+                    <span class="topic-pill">💧 Hydration</span>
+                    <span class="topic-pill">🌿 Vitamins</span>
+                  </div>
+                  <div class="chips-row mt-3">
+                    <button class="chip" data-msg="Give me a 7-day Indian vegetarian meal plan">🗓️ 7-day meal plan</button>
+                    <button class="chip" data-msg="What are healthy Indian breakfast options?">🍳 Breakfast ideas</button>
+                    <button class="chip" data-msg="How many calories should I eat to lose weight?">⚖️ Weight loss</button>
+                    <button class="chip" data-msg="Suggest high-protein vegetarian Indian foods">💪 Protein foods</button>
+                    <button class="chip" data-msg="What should a diabetic person eat in India?">🩺 Diabetes diet</button>
+                    <button class="chip" data-msg="How much water should I drink daily?">💧 Hydration</button>
+                  </div>
+                </div>
+                <div class="msg-time" id="initTime"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-wrap">
+            <div class="typing-dots d-none" id="typingIndicator"><span></span><span></span><span></span></div>
+            <div class="chat-input-row">
+              <textarea id="chatInput" class="chat-field" rows="1" placeholder="Ask about nutrition, meal plans, calories…"></textarea>
+              <button class="send-btn" id="sendBtn"><i class="bi bi-send-fill"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ╔══ TAB: DASHBOARD ══╗ -->
+    <section class="tab-pane" id="tab-dashboard">
+      <div class="dash-layout">
+
+        <!-- Left hero column -->
+        <div class="dash-hero">
+          <h1 class="dash-big-title">Overview<br>Nutrition</h1>
+          <p class="dash-sub">Your personalised health snapshot</p>
+          <div class="body-card">
+            <div class="body-orb">
+              <svg viewBox="0 0 160 200" class="body-svg" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffccbc"/>
+                    <stop offset="100%" stop-color="#ffab91"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="80" cy="40" rx="30" ry="30" fill="url(#bodyGrad)"/>
+                <rect x="50" y="68" width="60" height="80" rx="20" fill="url(#bodyGrad)"/>
+                <rect x="28" y="72" width="24" height="60" rx="12" fill="url(#bodyGrad)"/>
+                <rect x="108" y="72" width="24" height="60" rx="12" fill="url(#bodyGrad)"/>
+                <rect x="54" y="144" width="22" height="50" rx="11" fill="url(#bodyGrad)"/>
+                <rect x="84" y="144" width="22" height="50" rx="11" fill="url(#bodyGrad)"/>
+                <circle cx="80" cy="100" r="20" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="80" cy="100" r="8" fill="#2563eb"/>
+                <circle cx="60" cy="85" r="5" fill="#10b981"/>
+                <circle cx="100" cy="85" r="5" fill="#10b981"/>
+                <circle cx="65" cy="120" r="4" fill="#f59e0b"/>
+                <circle cx="95" cy="120" r="4" fill="#f59e0b"/>
+              </svg>
+            </div>
+            <div class="body-stats-row">
+              <div class="bs-item"><span class="bs-val" id="db-calories">2,000</span><span class="bs-lbl">kcal</span></div>
+              <div class="bs-divider"></div>
+              <div class="bs-item"><span class="bs-val" id="db-bmi-val">—</span><span class="bs-lbl">BMI</span></div>
+              <div class="bs-divider"></div>
+              <div class="bs-item"><span class="bs-val" id="db-protein">50g</span><span class="bs-lbl">Protein</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centre metrics column -->
+        <div class="dash-metrics">
+          <div class="dm-header"><span class="dm-dot"></span><span class="dm-title">My Nutrition Stats</span></div>
+          <div class="metric-row">
+            <div class="metric-card mc-plain">
+              <div class="mc-icon-wrap"><i class="bi bi-fire"></i></div>
+              <div class="mc-label">Daily Calories</div>
+              <div class="mc-value" id="mc-calories">2,000</div>
+              <div class="mc-unit">kcal / day</div>
+              <svg class="mc-spark" viewBox="0 0 80 30"><polyline points="0,25 15,18 30,22 45,10 60,15 80,5" fill="none" stroke="#2563eb" stroke-width="2"/></svg>
+            </div>
+            <div class="metric-card mc-blue">
+              <div class="mc-icon-wrap blue"><i class="bi bi-droplet-half"></i></div>
+              <div class="mc-label">Water Intake</div>
+              <div class="mc-value">8</div>
+              <div class="mc-unit">glasses / day</div>
+              <svg class="mc-spark" viewBox="0 0 80 30"><polyline points="0,28 15,20 30,24 45,12 60,18 80,8" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/></svg>
+            </div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-card mc-plain">
+              <div class="mc-icon-wrap amber"><i class="bi bi-egg-fill"></i></div>
+              <div class="mc-label">Protein Target</div>
+              <div class="mc-value" id="mc-protein">50</div>
+              <div class="mc-unit">g / day</div>
+              <svg class="mc-spark" viewBox="0 0 80 30"><polyline points="0,20 15,15 30,18 45,8 60,12 80,5" fill="none" stroke="#f59e0b" stroke-width="2"/></svg>
+            </div>
+            <div class="metric-card mc-plain">
+              <div class="mc-icon-wrap purple"><i class="bi bi-speedometer2"></i></div>
+              <div class="mc-label">BMI Score</div>
+              <div class="mc-value" id="mc-bmi">—</div>
+              <div class="mc-unit">normal range</div>
+              <svg class="mc-spark" viewBox="0 0 80 30"><polyline points="0,22 15,16 30,20 45,10 60,14 80,7" fill="none" stroke="#8b5cf6" stroke-width="2"/></svg>
+            </div>
+          </div>
+
+          <!-- Macro bars -->
+          <div class="macro-bar-card">
+            <div class="mbh"><span class="dm-dot"></span><span>Macronutrient Breakdown</span></div>
+            <div class="macro-bars">
+              <div class="mbar-row">
+                <span class="mbar-lbl">Carbohydrates</span>
+                <div class="mbar-track"><div class="mbar-fill" style="width:55%;background:#2563eb"></div></div>
+                <span class="mbar-pct">55%</span>
+              </div>
+              <div class="mbar-row">
+                <span class="mbar-lbl">Protein</span>
+                <div class="mbar-track"><div class="mbar-fill" style="width:20%;background:#10b981"></div></div>
+                <span class="mbar-pct">20%</span>
+              </div>
+              <div class="mbar-row">
+                <span class="mbar-lbl">Healthy Fats</span>
+                <div class="mbar-track"><div class="mbar-fill" style="width:25%;background:#f59e0b"></div></div>
+                <span class="mbar-pct">25%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pinterest-style food tip cards -->
+          <div class="tip-cards-row">
+            <div class="tip-card" style="--tc:#10b981">
+              <div class="tc-emoji">🥗</div>
+              <div class="tc-title">Eat the Rainbow</div>
+              <div class="tc-body">Include 5 colours of vegetables daily for maximum micronutrients.</div>
+            </div>
+            <div class="tip-card" style="--tc:#f59e0b">
+              <div class="tc-emoji">💧</div>
+              <div class="tc-title">Hydrate First</div>
+              <div class="tc-body">Drink a glass of water before each meal to reduce overeating by 13%.</div>
+            </div>
+            <div class="tip-card" style="--tc:#2563eb">
+              <div class="tc-emoji">⏰</div>
+              <div class="tc-title">Meal Timing</div>
+              <div class="tc-body">Eat dinner at least 2 hours before bed for better digestion and sleep.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right schedule column -->
+        <div class="dash-schedule">
+          <div class="dm-header"><span class="dm-dot blue"></span><span class="dm-title">Today's Schedule</span></div>
+          <div class="sched-next">
+            <i class="bi bi-calendar-check-fill"></i>
+            <div>
+              <div class="sn-label">Next Meal</div>
+              <div class="sn-val" id="nextMealLabel">Loading…</div>
+            </div>
+          </div>
+          <div class="sched-list">
+            <div class="sched-item active-sched">
+              <div class="si-time">7:00 AM</div>
+              <div class="si-info">
+                <div class="si-icon" style="background:#fff3e0"><i class="bi bi-brightness-high-fill" style="color:#f59e0b"></i></div>
+                <div><div class="si-meal">Breakfast</div><div class="si-cal">~400 kcal · 25%</div></div>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="si-time">10:30 AM</div>
+              <div class="si-info">
+                <div class="si-icon" style="background:#e8f5e9"><i class="bi bi-apple" style="color:#10b981"></i></div>
+                <div><div class="si-meal">Mid-Morning</div><div class="si-cal">~200 kcal · 10%</div></div>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="si-time">1:00 PM</div>
+              <div class="si-info">
+                <div class="si-icon" style="background:#e3f2fd"><i class="bi bi-sun-fill" style="color:#2563eb"></i></div>
+                <div><div class="si-meal">Lunch</div><div class="si-cal">~700 kcal · 35%</div></div>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="si-time">4:30 PM</div>
+              <div class="si-info">
+                <div class="si-icon" style="background:#fce4ec"><i class="bi bi-cup-hot-fill" style="color:#e91e63"></i></div>
+                <div><div class="si-meal">Evening Snack</div><div class="si-cal">~200 kcal · 10%</div></div>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="si-time">7:30 PM</div>
+              <div class="si-info">
+                <div class="si-icon" style="background:#ede7f6"><i class="bi bi-moon-stars-fill" style="color:#7c3aed"></i></div>
+                <div><div class="si-meal">Dinner</div><div class="si-cal">~400 kcal · 20%</div></div>
+              </div>
+            </div>
+          </div>
+          <button class="consult-btn" onclick="switchTab('chat')">
+            <i class="bi bi-chat-text-fill"></i> Chat with AI
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ╔══ TAB: MEAL PLANNER ══╗ -->
+    <section class="tab-pane" id="tab-mealplan">
+      <div class="tool-layout">
+        <div class="tool-hero">
+          <div class="tool-hero-badge" style="background:#d1fae5;color:#065f46"><i class="bi bi-calendar2-week-fill"></i> Meal Planner</div>
+          <h1 class="tool-title">Plan Your<br>Perfect Week</h1>
+          <p class="tool-sub">AI generates a fully personalised plan based on your goals and cuisine preference.</p>
+          <div class="tool-illus">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="90" fill="#f0fdf4"/>
+              <!-- Notebook -->
+              <rect x="40" y="45" width="120" height="110" rx="14" fill="#fff" stroke="#d1fae5" stroke-width="2"/>
+              <rect x="40" y="45" width="18" height="110" rx="14" fill="#10b981" fill-opacity=".15"/>
+              <!-- Lines -->
+              <rect x="70" y="68" width="76" height="7" rx="3.5" fill="#2563eb" fill-opacity=".2"/>
+              <rect x="70" y="82" width="56" height="5" rx="2.5" fill="#e2e8f0"/>
+              <rect x="70" y="93" width="66" height="5" rx="2.5" fill="#e2e8f0"/>
+              <rect x="70" y="104" width="48" height="5" rx="2.5" fill="#e2e8f0"/>
+              <rect x="70" y="115" width="62" height="5" rx="2.5" fill="#e2e8f0"/>
+              <rect x="70" y="126" width="38" height="5" rx="2.5" fill="#e2e8f0"/>
+              <!-- AI badge -->
+              <circle cx="140" cy="62" r="22" fill="#2563eb"/>
+              <text x="129" y="58" font-size="10" fill="#fff" font-family="Inter,Arial" font-weight="700">AI</text>
+              <text x="126" y="71" font-size="8" fill="#93c5fd" font-family="Arial">Plan</text>
+              <!-- Food emoji dots -->
+              <text x="50" y="75" font-size="14">🥗</text>
+              <text x="50" y="100" font-size="13">🍚</text>
+              <text x="50" y="122" font-size="12">🥛</text>
+            </svg>
+          </div>
+          <!-- Nutrition fact strip -->
+          <div class="tool-fact-strip">
+            <div class="tfs-item"><span class="tfs-n">~1,800</span><span class="tfs-l">avg kcal</span></div>
+            <div class="tfs-item"><span class="tfs-n">5</span><span class="tfs-l">meals/day</span></div>
+            <div class="tfs-item"><span class="tfs-n">7</span><span class="tfs-l">cuisines</span></div>
+          </div>
+        </div>
+        <div class="tool-form-area">
+          <div class="tf-card">
+            <div class="tf-header"><i class="bi bi-stars"></i> Configure Your Plan</div>
+            <div class="tf-body">
+              <div class="tf-row">
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-calendar3"></i> Duration</label>
+                  <select class="tf-select" id="mp-days">
+                    <option value="1">1 Day</option>
+                    <option value="3">3 Days</option>
+                    <option value="7" selected>7 Days</option>
+                    <option value="14">14 Days</option>
+                  </select>
+                </div>
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-bullseye"></i> Health Goal</label>
+                  <select class="tf-select" id="mp-goal">
+                    <option value="balanced">Balanced Health</option>
+                    <option value="weight loss">Weight Loss</option>
+                    <option value="muscle gain">Muscle Gain</option>
+                    <option value="diabetic-friendly">Diabetic-friendly</option>
+                    <option value="heart-healthy">Heart-healthy</option>
+                  </select>
+                </div>
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-geo-alt-fill"></i> Cuisine</label>
+                  <select class="tf-select" id="mp-cuisine">
+                    <option value="Indian">Indian</option>
+                    <option value="South Indian">South Indian</option>
+                    <option value="North Indian">North Indian</option>
+                    <option value="Mediterranean">Mediterranean</option>
+                    <option value="Mixed">Mixed International</option>
+                  </select>
+                </div>
+              </div>
+              <button class="primary-btn w-full" id="generateMealPlan">
+                <i class="bi bi-stars"></i> Generate AI Meal Plan
+              </button>
+            </div>
+          </div>
+          <div class="result-panel d-none" id="mealPlanResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ╔══ TAB: BMI ══╗ -->
+    <section class="tab-pane" id="tab-bmi">
+      <div class="tool-layout">
+        <div class="tool-hero">
+          <div class="tool-hero-badge" style="background:#fff3e0;color:#92400e"><i class="bi bi-heart-pulse-fill"></i> BMI Calculator</div>
+          <h1 class="tool-title">Know Your<br>Body<br>Metrics</h1>
+          <p class="tool-sub">Calculate BMI, BMR and your exact daily calorie needs in seconds.</p>
+          <div class="tool-illus">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="90" fill="#fffbeb"/>
+              <!-- Gauge track -->
+              <path d="M 30 130 A 70 70 0 0 1 170 130" stroke="#e2e8f0" stroke-width="16" fill="none" stroke-linecap="round"/>
+              <!-- Gauge zones -->
+              <path d="M 30 130 A 70 70 0 0 1 65 65" stroke="#3b82f6" stroke-width="16" fill="none" stroke-linecap="round" opacity=".5"/>
+              <path d="M 65 65 A 70 70 0 0 1 135 65" stroke="#10b981" stroke-width="16" fill="none" stroke-linecap="round"/>
+              <path d="M 135 65 A 70 70 0 0 1 155 88" stroke="#f59e0b" stroke-width="16" fill="none" stroke-linecap="round" opacity=".7"/>
+              <path d="M 155 88 A 70 70 0 0 1 170 130" stroke="#ef4444" stroke-width="16" fill="none" stroke-linecap="round" opacity=".6"/>
+              <!-- Needle -->
+              <circle cx="100" cy="100" r="10" fill="#fff" stroke="#1e40af" stroke-width="3"/>
+              <line x1="100" y1="100" x2="118" y2="63" stroke="#1e40af" stroke-width="3" stroke-linecap="round"/>
+              <!-- Labels -->
+              <text x="88" y="152" font-size="24" fill="#1e293b" font-family="Inter,Arial" font-weight="800">22.4</text>
+              <text x="86" y="167" font-size="11" fill="#64748b" font-family="Arial">Normal BMI</text>
+              <text x="24" y="148" font-size="9" fill="#3b82f6" font-family="Arial">Low</text>
+              <text x="89" y="42" font-size="9" fill="#10b981" font-family="Arial">Normal</text>
+              <text x="152" y="82" font-size="9" fill="#f59e0b" font-family="Arial">High</text>
+            </svg>
+          </div>
+          <div class="tool-fact-strip">
+            <div class="tfs-item"><span class="tfs-n">18.5</span><span class="tfs-l">min normal</span></div>
+            <div class="tfs-item"><span class="tfs-n">24.9</span><span class="tfs-l">max normal</span></div>
+            <div class="tfs-item"><span class="tfs-n">TDEE</span><span class="tfs-l">calculated</span></div>
+          </div>
+        </div>
+        <div class="tool-form-area">
+          <div class="bmi-grid-layout">
+            <div class="tf-card">
+              <div class="tf-header"><i class="bi bi-person-fill"></i> Your Details</div>
+              <div class="tf-body">
+                <div class="tf-row">
+                  <div class="tf-group">
+                    <label class="tf-label"><i class="bi bi-bag-fill"></i> Weight (kg)</label>
+                    <input type="number" class="tf-input" id="bmi-weight" placeholder="70" min="20" max="300"/>
+                  </div>
+                  <div class="tf-group">
+                    <label class="tf-label"><i class="bi bi-arrow-up"></i> Height (cm)</label>
+                    <input type="number" class="tf-input" id="bmi-height" placeholder="170" min="100" max="250"/>
+                  </div>
+                </div>
+                <div class="tf-row">
+                  <div class="tf-group">
+                    <label class="tf-label"><i class="bi bi-calendar2"></i> Age</label>
+                    <input type="number" class="tf-input" id="bmi-age" placeholder="30" min="5" max="120"/>
+                  </div>
+                  <div class="tf-group">
+                    <label class="tf-label"><i class="bi bi-gender-ambiguous"></i> Gender</label>
+                    <select class="tf-select" id="bmi-gender">
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-activity"></i> Activity Level</label>
+                  <select class="tf-select" id="bmi-activity">
+                    <option value="sedentary">Sedentary (desk job)</option>
+                    <option value="light">Light (1–3 days/week)</option>
+                    <option value="moderate" selected>Moderate (3–5 days/week)</option>
+                    <option value="active">Active (6–7 days/week)</option>
+                    <option value="very_active">Very Active</option>
+                  </select>
+                </div>
+                <button class="primary-btn w-full" id="calcBMI">
+                  <i class="bi bi-calculator"></i> Calculate BMI &amp; TDEE
+                </button>
+              </div>
+            </div>
+            <div class="tf-card" id="bmiResult">
+              <div class="bmi-empty">
+                <div class="bmi-empty-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                <p>Enter your details and<br>click Calculate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ╔══ TAB: FAMILY ══╗ -->
+    <section class="tab-pane" id="tab-family">
+      <div class="tool-layout">
+        <div class="tool-hero">
+          <div class="tool-hero-badge" style="background:#ede9fe;color:#4c1d95"><i class="bi bi-people-fill"></i> Family Plan</div>
+          <h1 class="tool-title">Nourish<br>Every<br>Member</h1>
+          <p class="tool-sub">Personalised nutrition plans for children, adults and seniors — all at once.</p>
+          <div class="tool-illus">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="90" fill="#f5f3ff"/>
+              <!-- Adult 1 -->
+              <circle cx="68" cy="68" r="22" fill="#7c3aed" fill-opacity=".15"/>
+              <circle cx="68" cy="60" r="11" fill="#7c3aed"/>
+              <rect x="54" y="74" width="28" height="28" rx="10" fill="#7c3aed" fill-opacity=".6"/>
+              <!-- Adult 2 -->
+              <circle cx="132" cy="68" r="22" fill="#2563eb" fill-opacity=".15"/>
+              <circle cx="132" cy="60" r="11" fill="#2563eb"/>
+              <rect x="118" y="74" width="28" height="28" rx="10" fill="#2563eb" fill-opacity=".6"/>
+              <!-- Child -->
+              <circle cx="100" cy="128" r="16" fill="#10b981" fill-opacity=".15"/>
+              <circle cx="100" cy="122" r="8" fill="#10b981"/>
+              <rect x="89" y="132" width="22" height="20" rx="7" fill="#10b981" fill-opacity=".6"/>
+              <!-- Connecting lines -->
+              <path d="M 68 90 Q 84 118 100 132" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity=".4"/>
+              <path d="M 132 90 Q 116 118 100 132" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity=".4"/>
+              <!-- Heart in centre -->
+              <text x="91" y="106" font-size="14">❤️</text>
+            </svg>
+          </div>
+          <div class="tool-fact-strip">
+            <div class="tfs-item"><span class="tfs-n">Kids</span><span class="tfs-l">growth plan</span></div>
+            <div class="tfs-item"><span class="tfs-n">Adults</span><span class="tfs-l">balanced</span></div>
+            <div class="tfs-item"><span class="tfs-n">Senior</span><span class="tfs-l">gentle diet</span></div>
+          </div>
+        </div>
+        <div class="tool-form-area">
+          <div class="tf-card">
+            <div class="tf-header"><i class="bi bi-people-fill"></i> Family Members</div>
+            <div class="tf-body">
+              <div id="familyMembers">
+                <div class="family-row">
+                  <input type="text" class="tf-input" placeholder="Name" data-field="name"/>
+                  <input type="number" class="tf-input" placeholder="Age" data-field="age" min="1" max="120"/>
+                  <select class="tf-select" data-field="goal">
+                    <option value="healthy eating">Healthy Eating</option>
+                    <option value="weight loss">Weight Loss</option>
+                    <option value="growth">Growth (kids)</option>
+                    <option value="senior health">Senior Health</option>
+                  </select>
+                  <select class="tf-select" data-field="diet">
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="non-vegetarian">Non-veg</option>
+                    <option value="vegan">Vegan</option>
+                  </select>
+                  <button class="remove-btn remove-member"><i class="bi bi-x-lg"></i></button>
+                </div>
+              </div>
+              <div class="tf-actions">
+                <button class="outline-btn" id="addMember"><i class="bi bi-person-plus"></i> Add Member</button>
+                <button class="primary-btn" id="generateFamilyPlan"><i class="bi bi-stars"></i> Generate Plan</button>
+              </div>
+            </div>
+          </div>
+          <div class="result-panel d-none mt-4" id="familyPlanResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ╔══ TAB: FOOD ANALYSER ══╗ -->
+    <section class="tab-pane" id="tab-analyze">
+      <div class="tool-layout">
+        <div class="tool-hero">
+          <div class="tool-hero-badge" style="background:#fce7f3;color:#831843"><i class="bi bi-search-heart-fill"></i> Food Analyser</div>
+          <h1 class="tool-title">Instant<br>Nutrition<br>Breakdown</h1>
+          <p class="tool-sub">Describe any meal and get full calorie, macro and micronutrient analysis.</p>
+          <div class="tool-illus">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="90" fill="#fdf2f8"/>
+              <!-- Magnifier -->
+              <circle cx="90" cy="88" r="42" fill="#fff" stroke="#fbcfe8" stroke-width="2.5"/>
+              <circle cx="90" cy="88" r="30" fill="none" stroke="#ec4899" stroke-width="2" stroke-dasharray="6 3"/>
+              <line x1="122" y1="120" x2="154" y2="152" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
+              <!-- Nutrition card inside -->
+              <rect x="70" y="72" width="40" height="32" rx="5" fill="#f5f5f5"/>
+              <rect x="74" y="76" width="32" height="5" rx="2.5" fill="#2563eb" fill-opacity=".6"/>
+              <rect x="74" y="84" width="22" height="4" rx="2" fill="#e2e8f0"/>
+              <rect x="74" y="91" width="28" height="4" rx="2" fill="#e2e8f0"/>
+              <!-- Food icons around -->
+              <text x="55" y="58" font-size="16">🍎</text>
+              <text x="108" y="55" font-size="14">🥦</text>
+              <text x="118" y="100" font-size="13">🥕</text>
+            </svg>
+          </div>
+          <div class="tool-fact-strip">
+            <div class="tfs-item"><span class="tfs-n">kcal</span><span class="tfs-l">calories</span></div>
+            <div class="tfs-item"><span class="tfs-n">macro</span><span class="tfs-l">breakdown</span></div>
+            <div class="tfs-item"><span class="tfs-n">score</span><span class="tfs-l">health rating</span></div>
+          </div>
+        </div>
+        <div class="tool-form-area">
+          <div class="tf-card">
+            <div class="tf-header"><i class="bi bi-search-heart-fill"></i> Analyse Your Meal</div>
+            <div class="tf-body">
+              <div class="tf-group">
+                <label class="tf-label">Describe your meal or list food items</label>
+                <textarea class="tf-input tf-textarea" id="analyzeInput" rows="4"
+                  placeholder="e.g. 2 rotis, 1 cup dal, 100g paneer, 1 banana…"></textarea>
+              </div>
+              <div class="chips-row">
+                <button class="chip" data-analyze="2 rotis, 1 cup dal, salad">🍽️ Dal-roti lunch</button>
+                <button class="chip" data-analyze="3 idli, sambar, coconut chutney">🌮 South Indian breakfast</button>
+                <button class="chip" data-analyze="Chicken biryani 1 plate, raita">🍛 Biryani plate</button>
+                <button class="chip" data-analyze="Oats 50g, milk 200ml, banana, honey">🥣 Oat bowl</button>
+              </div>
+              <button class="primary-btn w-full" id="analyzeBtn">
+                <i class="bi bi-search"></i> Analyse Nutrition
+              </button>
+            </div>
+          </div>
+          <div class="result-panel d-none mt-4" id="analyzeResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ╔══ TAB: PROFILE ══╗ -->
+    <section class="tab-pane" id="tab-profile">
+      <div class="tool-layout">
+        <div class="tool-hero">
+          <div class="tool-hero-badge" style="background:#dbeafe;color:#1e3a8a"><i class="bi bi-person-vcard-fill"></i> My Profile</div>
+          <h1 class="tool-title">Your<br>Nutrition<br>Profile</h1>
+          <p class="tool-sub">Save your details once — every AI recommendation becomes personalised to you.</p>
+          <div class="tool-illus">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="90" fill="#eff6ff"/>
+              <!-- Profile card -->
+              <rect x="40" y="50" width="120" height="100" rx="16" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+              <!-- Avatar -->
+              <circle cx="100" cy="82" r="24" fill="#dbeafe"/>
+              <circle cx="100" cy="76" r="14" fill="#2563eb"/>
+              <path d="M 64 140 Q 64 110 100 110 Q 136 110 136 140" fill="#2563eb" fill-opacity=".15"/>
+              <!-- Name line -->
+              <rect x="68" y="118" width="64" height="7" rx="3.5" fill="#1e40af" fill-opacity=".2"/>
+              <rect x="78" y="130" width="44" height="5" rx="2.5" fill="#e2e8f0"/>
+              <!-- Stars -->
+              <text x="81" y="145" font-size="12">⭐⭐⭐</text>
+            </svg>
+          </div>
+          <div class="tool-fact-strip">
+            <div class="tfs-item"><span class="tfs-n">Goal</span><span class="tfs-l">tracked</span></div>
+            <div class="tfs-item"><span class="tfs-n">Diet</span><span class="tfs-l">preference</span></div>
+            <div class="tfs-item"><span class="tfs-n">Safe</span><span class="tfs-l">data stored</span></div>
+          </div>
+        </div>
+        <div class="tool-form-area">
+          <div class="tf-card">
+            <div class="tf-header"><i class="bi bi-person-vcard-fill"></i> My Profile</div>
+            <div class="tf-body">
+              <div class="tf-row">
+                <div class="tf-group tf-span2">
+                  <label class="tf-label"><i class="bi bi-person"></i> Full Name</label>
+                  <input type="text" class="tf-input" id="p-name" placeholder="Your name"/>
+                </div>
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-calendar2"></i> Age</label>
+                  <input type="number" class="tf-input" id="p-age" placeholder="30"/>
+                </div>
+              </div>
+              <div class="tf-row">
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-gender-ambiguous"></i> Gender</label>
+                  <select class="tf-select" id="p-gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-bag-fill"></i> Weight (kg)</label>
+                  <input type="number" class="tf-input" id="p-weight" placeholder="70"/>
+                </div>
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-arrow-up"></i> Height (cm)</label>
+                  <input type="number" class="tf-input" id="p-height" placeholder="170"/>
+                </div>
+              </div>
+              <div class="tf-row">
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-bullseye"></i> Health Goal</label>
+                  <select class="tf-select" id="p-goal">
+                    <option value="healthy eating">Healthy Eating</option>
+                    <option value="weight loss">Weight Loss</option>
+                    <option value="muscle gain">Muscle Gain</option>
+                    <option value="manage diabetes">Manage Diabetes</option>
+                    <option value="heart health">Heart Health</option>
+                  </select>
+                </div>
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-leaf"></i> Diet Preference</label>
+                  <select class="tf-select" id="p-diet">
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="non-vegetarian">Non-vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="eggetarian">Eggetarian</option>
+                    <option value="jain">Jain</option>
+                  </select>
+                </div>
+              </div>
+              <div class="tf-row">
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-activity"></i> Activity Level</label>
+                  <select class="tf-select" id="p-activity">
+                    <option value="sedentary">Sedentary</option>
+                    <option value="light">Light</option>
+                    <option value="moderate" selected>Moderate</option>
+                    <option value="active">Active</option>
+                    <option value="very_active">Very Active</option>
+                  </select>
+                </div>
+                <div class="tf-group">
+                  <label class="tf-label"><i class="bi bi-exclamation-circle"></i> Allergies</label>
+                  <input type="text" class="tf-input" id="p-allergies" placeholder="e.g. lactose, gluten"/>
+                </div>
+              </div>
+              <div class="tf-actions">
+                <button class="primary-btn" id="saveProfile"><i class="bi bi-floppy"></i> Save Profile</button>
+                <span class="save-ok d-none" id="profileSaved"><i class="bi bi-check-circle-fill"></i> Saved!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Mobile bottom nav -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-tab="chat"><i class="bi bi-chat-text-fill"></i><span>Chat</span></button>
+  <button class="bnav-btn" data-tab="dashboard"><i class="bi bi-grid-1x2-fill"></i><span>Dash</span></button>
+  <button class="bnav-btn" data-tab="mealplan"><i class="bi bi-calendar2-week-fill"></i><span>Plan</span></button>
+  <button class="bnav-btn" data-tab="bmi"><i class="bi bi-heart-pulse-fill"></i><span>BMI</span></button>
+  <button class="bnav-btn" data-tab="profile"><i class="bi bi-person-fill"></i><span>Me</span></button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
